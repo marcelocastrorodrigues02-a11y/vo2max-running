@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | VO₂ máx</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/estilo.css">
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+⚡ VO₂ MÁX
+</div>
+<nav>
+<a href="../index.html">Início</a>
+</nav>
+</header>
+
+<section class="section">
+<div class="login">
+
+<h2>Login do Aluno</h2>
+
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="senha" placeholder="Senha">
+
+<button onclick="login()">Entrar</button>
+
+</div>
+</section>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+// CONFIGURAÇÃO FIREBASE
+const firebaseConfig = {
+  apiKey: "AIzaSyA6HYHdU_Sd2JR7aDuoknkKj_047Z8j8uY",
+  authDomain: "vo2max-running.firebaseapp.com",
+  projectId: "vo2max-running",
+  storageBucket: "vo2max-running.firebasestorage.app",
+  messagingSenderId: "954694528673",
+  appId: "1:954694528673:web:d6eb7652c4acbba2d40ae0"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+// VERIFICAR SE USUÁRIO JÁ ESTÁ LOGADO
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    window.location.href = "dashboard.html";
+  }
+});
+
+// FUNÇÃO LOGIN
+window.login = function() {
+
+  let email = document.getElementById("email").value.trim();
+  let senha = document.getElementById("senha").value.trim();
+
+  if(email === ""){
+    alert("Digite seu email");
+    return;
+  }
+
+  if(senha === ""){
+    alert("Digite sua senha");
+    return;
+  }
+
+  signInWithEmailAndPassword(auth, email, senha)
+    .then((userCredential) => {
+
+      const user = userCredential.user;
+
+      // salvar info do aluno
+      localStorage.setItem("aluno", user.email);
+      localStorage.setItem("emailAluno", user.email);
+
+      window.location.href = "dashboard.html";
+
+    })
+    .catch((error) => {
+
+      console.error("Erro Firebase:", error.code, error.message);
+
+      alert("Email ou senha incorretos");
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

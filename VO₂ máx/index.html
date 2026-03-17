@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VO₂ máx | Assessoria de Corrida</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/estilo.css">
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+⚡ VO₂ MÁX
+<img src="https://cdn-icons-png.flaticon.com/512/921/921347.png" alt="Ícone corredor">
+</div>
+
+<div class="menu-toggle" onclick="abrirMenu()">
+☰
+</div>
+
+<nav id="menu">
+
+<a href="#pace">Calculadora de Pace</a>
+<a href="#simulador">Simulador de Prova</a>
+<a href="#zonas">Zonas de Treinamento</a>
+<a href="pages/login.html">Login Aluno</a>
+<a href="#" onclick="logout()">Sair</a>
+
+</nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container">
+
+<h1>Assessoria de Corrida VO₂ máx ⚡</h1>
+
+<p>Treinamento inteligente para evolução real na corrida</p>
+
+</div>
+
+</section>
+
+
+<!-- TREINOS -->
+
+<section id="treinos" class="section">
+
+<div class="container">
+
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CALCULADORA PACE -->
+
+<section id="pace" class="section">
+
+<div class="container">
+
+<h2>Calculadora de Pace</h2>
+
+<div class="calculator">
+
+<input type="number" id="distancia" placeholder="Distância (km)">
+<input type="number" id="tempoMin" placeholder="Minutos">
+<input type="number" id="tempoSeg" placeholder="Segundos">
+
+<button onclick="calcularPace()">Calcular</button>
+
+<div class="result" id="resultadoPace"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SIMULADOR -->
+
+<section id="simulador" class="section">
+
+<div class="container">
+
+<h2>Simulador de Tempo em Prova</h2>
+
+<div class="calculator">
+
+<input type="number" id="paceMin" placeholder="Pace Min/km">
+<input type="number" id="paceSeg" placeholder="Pace Seg/km">
+
+<button onclick="simular()">Simular</button>
+
+<div class="result" id="resultadoProva"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ZONAS -->
+
+<section id="zonas" class="section">
+
+<div class="container">
+
+<h2>Zonas de Treinamento</h2>
+
+<div class="cards">
+
+<div class="zona">Z1 Recuperação</div>
+<div class="zona">Z2 Aeróbica</div>
+<div class="zona">Z3 Ritmo</div>
+<div class="zona">Z4 Limiar</div>
+<div class="zona">Z5 VO₂max</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="frase">
+SEM PRESSA • SEM PAUSA • SEM COMPARAÇÃO
+</div>
+
+</footer>
+
+
+<button id="topo" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+↑
+</button>
+
+
+<script src="js/calculadora.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+
+
+// 🔒 BLOQUEAR SITE SEM LOGIN
+
+let aluno = localStorage.getItem("aluno")
+
+if(!aluno){
+window.location.href = "pages/login.html"
+}
+
+
+// 🚪 LOGOUT
+
+function logout(){
+
+localStorage.removeItem("aluno")
+
+window.location.href = "pages/login.html"
+
+}
+
+</script>
+
+</body>
+</html>
